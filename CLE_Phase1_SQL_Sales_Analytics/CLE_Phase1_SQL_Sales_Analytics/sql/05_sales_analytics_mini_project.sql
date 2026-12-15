@@ -1,5 +1,4 @@
 -- 05_sales_analytics_mini_project.sql
--- Sales Analytics report: run after setup + sample data scripts.
 USE ecommerce_db;
 
 -- Q1. Top five customers by delivered revenue.
