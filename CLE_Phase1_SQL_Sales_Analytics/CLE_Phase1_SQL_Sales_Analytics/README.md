@@ -42,6 +42,7 @@ Relationship summary:
 
 ## Important data note
 The included records are synthetic sample data created for learning and testing. They are not the Kaggle Olist dataset. The sample data contains only 2025 orders, so the YoY query correctly returns NULL growth because there is no prior-year comparison.
+Later now, a file with 10 question of kaggle olist dataset has been uploaded
 
 ## Business metric definitions
 - Revenue: `quantity * unit_price` for orders whose status is `Delivered`.
