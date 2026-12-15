@@ -21,15 +21,6 @@ CLE_Phase1_SQL_Sales_Analytics/
 └── screenshots/
 ```
 
-## Setup and execution
-1. Open MySQL Workbench and connect to your local MySQL 8.0+ server.
-2. Open and execute `sql/01_database_setup.sql`.
-3. Execute `sql/02_load_sample_data.sql`.
-4. Execute the remaining SQL files in numerical order.
-5. Review each result grid and save screenshots in `screenshots/`.
-
-Run each file in order. The setup script drops and recreates the four project tables, so do not rerun it if you need to preserve your own changes.
-
 ## Database design
 - `customers`: one row per customer.
 - `products`: one row per product.
@@ -50,7 +41,7 @@ Relationship summary:
 - Sales analytics mini-project: customers, category revenue, monthly revenue, repeat purchase, AOV, product ranking, cancellation rate, inactive customers, YoY growth and cohort retention
 
 ## Important data note
-The included records are synthetic sample data created for learning and testing. They are not the Kaggle Olist dataset. The sample data contains only 2025 orders, so the YoY query correctly returns NULL growth because there is no prior-year comparison. Use a multi-year public dataset for a meaningful YoY analysis.
+The included records are synthetic sample data created for learning and testing. They are not the Kaggle Olist dataset. The sample data contains only 2025 orders, so the YoY query correctly returns NULL growth because there is no prior-year comparison.
 
 ## Business metric definitions
 - Revenue: `quantity * unit_price` for orders whose status is `Delivered`.
