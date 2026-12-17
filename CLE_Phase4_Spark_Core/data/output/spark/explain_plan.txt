@@ -1,0 +1,57 @@
+== Physical Plan ==
+* Sort (9)
++- Exchange (8)
+   +- * HashAggregate (7)
+      +- Exchange (6)
+         +- * HashAggregate (5)
+            +- * Project (4)
+               +- * Filter (3)
+                  +- * ColumnarToRow (2)
+                     +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [4]: [user_id#0L, post_id#1L, title#2, body#3]
+Batched: true
+Location: InMemoryFileIndex [file:/home/claude/CLE_Phase4_Spark_Core/data/source/cleaned_api_posts.parquet]
+PushedFilters: [IsNotNull(post_id), GreaterThan(post_id,0)]
+ReadSchema: struct<user_id:bigint,post_id:bigint,title:string,body:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [4]: [user_id#0L, post_id#1L, title#2, body#3]
+
+(3) Filter [codegen id : 1]
+Input [4]: [user_id#0L, post_id#1L, title#2, body#3]
+Condition : (isnotnull(post_id#1L) AND (post_id#1L > 0))
+
+(4) Project [codegen id : 1]
+Output [3]: [user_id#0L, length(title#2) AS title_length#5, length(body#3) AS body_length#6]
+Input [4]: [user_id#0L, post_id#1L, title#2, body#3]
+
+(5) HashAggregate [codegen id : 1]
+Input [3]: [user_id#0L, title_length#5, body_length#6]
+Keys [1]: [user_id#0L]
+Functions [3]: [partial_count(1), partial_avg(title_length#5), partial_avg(body_length#6)]
+Aggregate Attributes [5]: [count#29L, sum#30, count#31L, sum#32, count#33L]
+Results [6]: [user_id#0L, count#34L, sum#35, count#36L, sum#37, count#38L]
+
+(6) Exchange
+Input [6]: [user_id#0L, count#34L, sum#35, count#36L, sum#37, count#38L]
+Arguments: hashpartitioning(user_id#0L, 4), ENSURE_REQUIREMENTS, [plan_id=81]
+
+(7) HashAggregate [codegen id : 2]
+Input [6]: [user_id#0L, count#34L, sum#35, count#36L, sum#37, count#38L]
+Keys [1]: [user_id#0L]
+Functions [3]: [count(1), avg(title_length#5), avg(body_length#6)]
+Aggregate Attributes [3]: [count(1)#26L, avg(title_length#5)#27, avg(body_length#6)#28]
+Results [4]: [user_id#0L, count(1)#26L AS posts#17L, round(avg(title_length#5)#27, 1) AS avg_title_length#18, round(avg(body_length#6)#28, 1) AS avg_body_length#19]
+
+(8) Exchange
+Input [4]: [user_id#0L, posts#17L, avg_title_length#18, avg_body_length#19]
+Arguments: rangepartitioning(user_id#0L ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=85]
+
+(9) Sort [codegen id : 3]
+Input [4]: [user_id#0L, posts#17L, avg_title_length#18, avg_body_length#19]
+Arguments: [user_id#0L ASC NULLS FIRST], true, 0
+
+
